@@ -131,12 +131,12 @@
     <!-- PIN setup -->
     <string name="pin_setup_title">Set an administrator PIN</string>
     <string name="pin_setup_title_replace">Change the administrator PIN</string>
-    <string name="pin_setup_subtitle">Choose a PIN of 6 to 12 digits. The PIN is required to change the app list or to pause protection.</string>
-    <string name="pin_setup_field_new">New administrator PIN</string>
-    <string name="pin_setup_field_confirm">Confirm the PIN</string>
+    <string name="pin_setup_subtitle">Choose a PIN or password of 6 to 128 characters: English letters, digits, symbols and spaces. You can paste it from a password manager. It is required to change the app list or to pause protection.</string>
+    <string name="pin_setup_field_new">New administrator PIN or password</string>
+    <string name="pin_setup_field_confirm">Confirm the PIN or password</string>
     <string name="pin_setup_save">Save the PIN and continue</string>
     <string name="pin_setup_save_replace">Save the new PIN</string>
-    <string name="pin_error_format">The PIN must contain 6 to 12 digits.</string>
+    <string name="pin_error_format">Use 6 to 128 characters: English letters, digits, symbols and spaces, with no space at the start or end.</string>
     <string name="pin_error_mismatch">The two PINs do not match.</string>
     <string name="pin_error_recovery_reuse">Choose a PIN different from your previous PIN and recovery code.</string>
     <string name="pin_error_save">The PIN could not be saved on this device.</string>
@@ -145,7 +145,7 @@
     <string name="locked_title">Protection management</string>
     <string name="locked_subtitle">Device settings are locked. Enter the administrator PIN to make changes.</string>
     <string name="locked_status">Management access locked · DG-LOCKED</string>
-    <string name="locked_field_pin">Administrator PIN</string>
+    <string name="locked_field_pin">Administrator PIN or password</string>
     <string name="locked_unlock">Open management</string>
     <string name="pin_error_invalid">Incorrect administrator PIN.</string>
     <string name="pin_error_verify">The PIN could not be verified. Contact the device administrator.</string>
@@ -424,7 +424,7 @@
     <string name="kiosk_show_header">Show the top bar</string>
     <string name="kiosk_battery">Battery %1$d%%</string>
     <string name="kiosk_admin_open">Kiosk settings</string>
-    <string name="kiosk_admin_pin_title">Administrator PIN</string>
+    <string name="kiosk_admin_pin_title">Administrator PIN or password</string>
     <string name="kiosk_admin_pin_body">Enter the administrator PIN to change Wi-Fi, brightness and volume.</string>
     <string name="kiosk_admin_unlock">Open</string>
     <string name="kiosk_admin_cancel">Cancel</string>

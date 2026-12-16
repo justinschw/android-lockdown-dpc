@@ -343,7 +343,7 @@ class MainScreenLayoutTest {
     )
 
     private companion object {
-        const val TestPin = "123456"
+        const val TestPin = "Corr3ct-Horse battery\$staple_2026"
         const val ViewportHeight = 640
         val localScreens = listOf(
             Screen("AllowedApps", AllowedAppsActivity::class.java, R.string.sysinv_save),

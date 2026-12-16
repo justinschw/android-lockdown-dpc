@@ -1,5 +1,6 @@
 package com.example.lockdowndpc.ui
 
+import com.example.lockdowndpc.security.AdminPinStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -29,13 +30,16 @@ class UiLogicTest {
     }
 
     @Test
-    fun sanitizePin_dropsNonDigits() {
-        assertEquals("123456", sanitizePin("1a2 3-4b5\n6"))
+    fun sanitizePin_keepsAPastedPasswordAndDropsOnlyLineBreaks() {
+        assertEquals("Tr0ub4dor &3-\u00e9", sanitizePin("Tr0ub4dor &3-\u00e9\r\n"))
     }
 
     @Test
-    fun sanitizePin_capsAtTwelveDigits() {
-        assertEquals("123456789012", sanitizePin("12345678901234567890"))
+    fun sanitizePin_keepsTheLongestPasswordAndNeverShortensALongerOneIntoAValidOne() {
+        val longest = "a".repeat(AdminPinStore.MAX_PIN_LENGTH)
+        assertEquals(longest, sanitizePin(longest))
+        assertTrue(AdminPinStore.isValidPin(sanitizePin(longest)))
+        assertFalse(AdminPinStore.isValidPin(sanitizePin(longest + "bcd")))
     }
 
     @Test

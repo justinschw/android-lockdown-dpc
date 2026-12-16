@@ -170,7 +170,7 @@ failed.
 
 **Steps**
 
-1. Set an administrator PIN of 6–12 digits (PRE-3).
+1. Set an administrator PIN or password of 6–128 characters (PRE-3).
 2. Record the recovery code the console issues, off the device (PRE-4).
 3. Lock the console, reopen it, and authenticate with the PIN.
 

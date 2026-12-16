@@ -53,7 +53,7 @@ public final class ShellPinProviderTest {
 
     @Test
     public void setInitialRefusesInvalidPins() {
-        String[] invalidPins = {null, "", "12345", "1234567890123", "12345a", " 123456", "12-3456"};
+        String[] invalidPins = {null, "", "12345", "a".repeat(129), "12345\n", " 123456", "123456 ", "12345\u00e9"};
 
         for (String pin : invalidPins) {
             FakePinStore store = new FakePinStore();

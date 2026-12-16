@@ -601,7 +601,7 @@ and audited; the provisioning pass enforces it all.
 The administrator PIN **never** travels in the QR code, in plaintext or in any
 other form. The kiosk grammar has no PIN field, and the tool refuses
 admin-extras keys that look like credentials. A hash would not help either: a
-6–12 digit PIN can be brute-forced offline in seconds, and a class QR code is
+short numeric PIN can be brute-forced offline in seconds, and a class QR code is
 printed, photographed and shared.
 
 The design choice is **PIN at the first administrator entry**. This is the
@@ -617,7 +617,7 @@ being set, anyone who performs the
 could choose the PIN. Close it at the enrolment table:
 
 1. As soon as the kiosk appears, perform the administrator entry gesture.
-2. Set the PIN (6–12 digits) and store the recovery code it shows in the
+2. Set the PIN or password (6–128 characters) and store the recovery code it shows in the
    school's password manager. Never write either one on the QR sheet.
 3. Open the administrator entry once more and confirm the console now **asks
    for** the PIN instead of offering to set one. Only then hand the tablet out.
@@ -1284,7 +1284,7 @@ administrator PIN over ADB through Maakeh's shell-only provider
 `com.example.lockdowndpc.shellpin` only on devices still on the retired ID).
 
 ```bash
-# Set the initial administrator PIN (6 to 12 digits; refuses if a PIN already exists)
+# Set the initial administrator PIN or password (6 to 128 characters; refuses if a PIN already exists)
 adb shell content call --uri content://<authority> --method set-initial --extra pin:s:<PIN>
 
 # Verify the administrator PIN (goes through the normal progressive lockout policy)
@@ -1294,6 +1294,11 @@ adb shell content call --uri content://<authority> --method verify --extra pin:s
 adb shell content call --uri content://<authority> --method replace \
   --extra current:s:<CURRENT_PIN> --extra pin:s:<NEW_PIN>
 ```
+
+The PIN may be a password: 6 to 128 printable ASCII characters, with no space at
+either end. The device's own shell parses the command again, so a password with
+spaces or symbols such as `$`, `&` or quotes needs quoting for both shells.
+`tools/dg.py set-pin` does that for you.
 
 The provider accepts only the ADB shell caller (UID `2000`) and refuses every
 other UID, including `root` (UID `0`). `DISALLOW_DEBUGGING_FEATURES` is enabled

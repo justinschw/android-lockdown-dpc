@@ -16,6 +16,7 @@ from unittest import mock
 import dg
 
 PIN = "246810"
+PASSWORD = "Corr3ct-Horse 'battery' \"$taple\" &2026"
 POLICY = {
     "schemaVersion": 1,
     "kiosk": {"mode": "MULTI_SITE", "locked": True, "sites": [
@@ -432,8 +433,10 @@ class PinTest(unittest.TestCase):
     def test_a_malformed_or_missing_stored_pin_is_refused(self):
         os.environ["DG_ADMIN_PIN"] = "12ab"
         try:
-            with self.assertRaisesRegex(dg.DgError, "6 to 12 digit"):
+            with self.assertRaisesRegex(dg.DgError, "6 to 128 printable"):
                 dg.read_pin("DeviceGuard/SM-X230/admin-pin", platform="linux")
+            os.environ["DG_ADMIN_PIN"] = PASSWORD
+            self.assertEqual(PASSWORD, dg.read_pin("DeviceGuard/SM-X230/admin-pin", platform="linux"))
         finally:
             del os.environ["DG_ADMIN_PIN"]
         with self.assertRaisesRegex(dg.DgError, "no administrator PIN"):
@@ -445,6 +448,10 @@ class PinTest(unittest.TestCase):
         fake = FakeAdb()
         capture(lambda: dg.cmd_lock(device(fake), None))
         self.assertIn("-T", fake.calls[-1][0])
+
+    def test_a_password_with_symbols_is_redacted(self):
+        command = "content call --extra " + dg.shlex.quote(f"pin:s:{PASSWORD}") + "\nexit\n"
+        self.assertNotIn(PASSWORD, dg.redact("Error: unknown " + PASSWORD, command))
 
     def test_a_file_with_a_repeated_key_is_refused(self):
         with tempfile.TemporaryDirectory() as directory:

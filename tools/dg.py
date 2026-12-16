@@ -79,7 +79,8 @@ class DgError(Exception):
 # ------------------------------------------------------------------ credentials
 
 
-PIN_PATTERN = r"[0-9]{6,12}"
+# A PIN or password, the same rule as AdminPinStore.isValidPin in the app.
+PIN_PATTERN = r"[!-~][ -~]{4,126}[!-~]"
 # The server's admin token alphabet and length (device_guard_server TOKEN).
 TOKEN_PATTERN = r"[A-Za-z0-9_-]{32,256}"
 
@@ -91,7 +92,8 @@ def read_pin(name: str, platform: str = sys.platform) -> str:
     if not pin:
         raise DgError(f"no administrator PIN stored as {name}; see `dg.py set-pin --help`")
     if not re.fullmatch(PIN_PATTERN, pin):
-        raise DgError(f"the credential {name} is not a 6 to 12 digit PIN")
+        raise DgError(f"the credential {name} is not a valid PIN or password (6 to 128 printable ASCII "
+                      "characters, no space at either end)")
     return pin
 
 
@@ -262,7 +264,9 @@ def redact(text: str, stdin: str | None) -> str:
     """Removes any secret that went in on stdin (the PIN, a document with Wi-Fi passwords)."""
     if not stdin:
         return text
-    for secret in re.findall(r"pin:s:([0-9]+)", stdin) + re.findall(r"policy-b64:s:([A-Za-z0-9+/=]+)", stdin):
+    # stdin is a shell-quoted command, so a password with symbols has to be unquoted first.
+    pins = [word.removeprefix("pin:s:") for word in shlex.split(stdin) if word.startswith("pin:s:")]
+    for secret in pins + re.findall(r"policy-b64:s:([A-Za-z0-9+/=]+)", stdin):
         text = text.replace(secret, "******")
     return text
 

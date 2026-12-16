@@ -148,12 +148,12 @@
     <!-- PIN setup -->
     <string name="pin_setup_title">הגדרת קוד מנהל</string>
     <string name="pin_setup_title_replace">שינוי קוד מנהל</string>
-    <string name="pin_setup_subtitle">יש לבחור קוד בן 6 עד 12 ספרות. הקוד יידרש לשינוי הרשימה או להשהיית ההגנה.</string>
-    <string name="pin_setup_field_new">קוד מנהל חדש</string>
-    <string name="pin_setup_field_confirm">אימות הקוד</string>
+    <string name="pin_setup_subtitle">יש לבחור קוד או סיסמה באורך 6 עד 128 תווים: אותיות באנגלית, ספרות, סימנים ורווחים. אפשר להדביק ממנהל סיסמאות. הקוד יידרש לשינוי הרשימה או להשהיית ההגנה.</string>
+    <string name="pin_setup_field_new">קוד או סיסמת מנהל חדשים</string>
+    <string name="pin_setup_field_confirm">אימות הקוד או הסיסמה</string>
     <string name="pin_setup_save">שמירת הקוד והמשך</string>
     <string name="pin_setup_save_replace">שמירת הקוד החדש</string>
-    <string name="pin_error_format">הקוד חייב להכיל 6 עד 12 ספרות.</string>
+    <string name="pin_error_format">יש להזין 6 עד 128 תווים: אותיות באנגלית, ספרות, סימנים ורווחים, ללא רווח בהתחלה או בסוף.</string>
     <string name="pin_error_mismatch">שני הקודים אינם זהים.</string>
     <string name="pin_error_recovery_reuse">יש לבחור קוד מנהל שונה מקוד המנהל הקודם ומקוד השחזור.</string>
     <string name="pin_error_save">לא ניתן לשמור את הקוד במכשיר.</string>
@@ -162,7 +162,7 @@
     <string name="locked_title">ניהול ההגנה</string>
     <string name="locked_subtitle">הגדרות המכשיר נעולות. יש להזין את קוד המנהל כדי לבצע שינויים.</string>
     <string name="locked_status">הגישה לניהול נעולה · ⁦DG-LOCKED⁩</string>
-    <string name="locked_field_pin">קוד מנהל</string>
+    <string name="locked_field_pin">קוד או סיסמת מנהל</string>
     <string name="locked_unlock">כניסה לניהול</string>
     <string name="pin_error_invalid">קוד מנהל שגוי.</string>
     <string name="pin_error_verify">לא ניתן לאמת את הקוד. יש לפנות למנהל המכשיר.</string>
@@ -447,7 +447,7 @@
     <string name="kiosk_show_header">הצגת הסרגל העליון</string>
     <string name="kiosk_battery">סוללה %1$d%%</string>
     <string name="kiosk_admin_open">הגדרות קיוסק</string>
-    <string name="kiosk_admin_pin_title">קוד מנהל</string>
+    <string name="kiosk_admin_pin_title">קוד או סיסמת מנהל</string>
     <string name="kiosk_admin_pin_body">הזינו את קוד המנהל כדי לשנות רשת Wi-Fi, בהירות ועוצמת קול.</string>
     <string name="kiosk_admin_unlock">פתיחה</string>
     <string name="kiosk_admin_cancel">ביטול</string>

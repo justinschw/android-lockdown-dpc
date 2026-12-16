@@ -1,5 +1,6 @@
 package com.example.lockdowndpc.ui
 
+import com.example.lockdowndpc.security.AdminPinStore
 import java.util.Locale
 
 /**
@@ -47,9 +48,6 @@ internal fun ConsoleScreen.backDestination(
     ConsoleScreen.KIOSK_APPS, ConsoleScreen.KIOSK_SITE, ConsoleScreen.KIOSK_SITES,
     ConsoleScreen.KIOSK_CONFIRM -> ConsoleScreen.KIOSK
 }
-
-/** Longest admin PIN accepted by `AdminPinStore.isValidPin`. */
-internal const val MAX_PIN_LENGTH = 12
 
 /**
  * Fallback scrim for system bars on API levels that cannot draw dark icons.
@@ -133,9 +131,13 @@ internal fun languageTagOf(choice: LanguageChoice): String? = when (choice) {
     LanguageChoice.HEBREW -> "he"
 }
 
-/** Mirrors the digit-only, max-12 input filter of the previous `EditText`. */
+/**
+ * Drops only what a paste can add unseen, such as a trailing line break. Any other
+ * character is kept for `AdminPinStore.isValidPin` to refuse, and one character past
+ * the limit is kept too: a pasted password is never silently changed or shortened.
+ */
 internal fun sanitizePin(raw: String): String =
-    raw.filter { it in '0'..'9' }.take(MAX_PIN_LENGTH)
+    raw.filterNot { it.isISOControl() }.take(AdminPinStore.MAX_PIN_LENGTH + 1)
 
 internal enum class LockoutUnit { SECONDS, MINUTES }
 
