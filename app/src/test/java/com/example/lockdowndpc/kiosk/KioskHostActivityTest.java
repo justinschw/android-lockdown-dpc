@@ -322,6 +322,11 @@ public class KioskHostActivityTest {
             assertTrue(prompt.isShowing());
             assertEquals(View.LAYOUT_DIRECTION_RTL, prompt.getWindow().getDecorView().getLayoutDirection());
             assertTrue((prompt.getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_SECURE) != 0);
+            // The field takes letters and symbols, and masks them.
+            View field = prompt.getWindow().getDecorView().findFocus();
+            assertTrue(String.valueOf(field), field instanceof android.widget.EditText);
+            assertEquals(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD,
+                    ((android.widget.EditText) field).getInputType());
             // Nothing is unlocked by opening the prompt.
             assertTrue(!com.example.lockdowndpc.security.AdminSession.isUnlocked());
 

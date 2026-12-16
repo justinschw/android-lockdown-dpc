@@ -116,7 +116,7 @@ public class LegacyAdminPinTest {
         seedRecoveryCode(pinStore);
         var grant = verifyRecovery(store, context);
         var before = pinStore.getAll();
-        for (String rejected : new String[]{PIN, RECOVERY_CODE.replace("-", "")}) {
+        for (String rejected : new String[]{PIN, RECOVERY_CODE, RECOVERY_CODE.replace("-", "")}) {
             var error = assertThrows(IllegalArgumentException.class,
                     () -> store.completeRecoveryPinReset(context, grant, rejected, () -> KEY));
             assertEquals(AdminPinStore.PIN_REUSE_ERROR, error.getMessage());

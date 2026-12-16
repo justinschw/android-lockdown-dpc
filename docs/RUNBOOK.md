@@ -289,7 +289,7 @@ adb install .\device-guard-pilot-v0.6.0.apk
 adb shell dpm set-device-owner com.example.lockdowndpc/com.example.lockdowndpc.admin.LockdownAdminReceiver
 adb shell dpm list-owners
 
-# Initial admin PIN, 6-12 digits (read the PIN first, see section 0). The result
+# Initial admin PIN or password, 6-128 characters (read the PIN first, see section 0). The result
 # bundle contains the recovery code: copy it straight into the password manager.
 adb shell content call --uri content://com.example.lockdowndpc.shellpin --method set-initial --extra "pin:s:$pin"
 Remove-Variable pin, sec

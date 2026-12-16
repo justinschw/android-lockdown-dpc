@@ -440,10 +440,10 @@ private fun MessageBannerContent(message: UiMessage) {
 }
 
 /**
- * Numeric, masked admin PIN entry with the digit-only, max-12 filter preserved.
+ * Masked admin PIN or password entry. Accepts typed and pasted text.
  *
  * The field itself is pinned left-to-right while the page around it keeps
- * mirroring: the content is Latin digits, and letting an RTL paragraph lay them
+ * mirroring: the content is Latin text, and letting an RTL paragraph lay them
  * out moves the caret to the far side of what is being typed. Same reasoning as
  * the recovery-code card.
  */
@@ -456,7 +456,7 @@ internal fun PinField(
     imeAction: ImeAction = ImeAction.Next,
     onImeAction: () -> Unit = {},
 ) {
-    // No per-digit haptic: a tick per digit would tell a bystander the PIN length.
+    // No per-key haptic: a tick per key would tell a bystander the PIN length.
     OutlinedTextField(
         value = value,
         onValueChange = { onValueChange(sanitizePin(it)) },
@@ -469,7 +469,7 @@ internal fun PinField(
             textAlign = TextAlign.Start,
         ),
         keyboardOptions = KeyboardOptions(
-            keyboardType = KeyboardType.NumberPassword,
+            keyboardType = KeyboardType.Password,
             imeAction = imeAction,
         ),
         // Leave Next to the default focus traversal between the two PIN fields.

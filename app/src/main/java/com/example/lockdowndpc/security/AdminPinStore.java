@@ -30,6 +30,7 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
+import java.util.regex.Pattern;
 
 import javax.crypto.KeyGenerator;
 import javax.crypto.Mac;
@@ -39,6 +40,8 @@ import javax.crypto.spec.PBEKeySpec;
 
 /**
  * Stores and verifies the administrator PIN and the one-time recovery code.
+ *
+ * <p>The PIN may be a short number or a long password ({@link #isValidPin}).
  *
  * <p>Throttling state is evaluated by {@link PinLockoutPolicy}, which measures an
  * active penalty with monotonic time so that changing the device clock cannot
@@ -51,7 +54,9 @@ import javax.crypto.spec.PBEKeySpec;
  * never yields a free guess. An attempt that cannot be charged is refused.
  */
 public final class AdminPinStore {
-    public static final String PIN_FORMAT_ERROR = "pin-must-contain-6-to-12-digits";
+    /** Longest administrator PIN or password accepted by {@link #isValidPin}. */
+    public static final int MAX_PIN_LENGTH = 128;
+    public static final String PIN_FORMAT_ERROR = "pin-must-contain-6-to-128-characters";
     public static final String PIN_REUSE_ERROR = "pin-must-differ-from-previous-credentials";
 
     private static final String TAG = "AdminPinStore";
@@ -73,6 +78,8 @@ public final class AdminPinStore {
     private static final String KEY_ALIAS = "lockdown_admin_pin_hmac_v1";
     private static final int PBKDF2_ITERATIONS = 210_000;
     private static final int PIN_KEY_BITS = 256;
+    /** Printable ASCII, so every keyboard and the ADB bridge produce the same bytes; no space at either end. */
+    private static final Pattern PIN_FORMAT = Pattern.compile("[!-~][ -~]{4," + (MAX_PIN_LENGTH - 2) + "}[!-~]");
     // Guarded by AdminPinStore.class. A failed editor might also fail to update memory.
     private static final Map<SharedPreferences, PinLockoutPolicy.LockoutState> unpersistedLockouts =
             new IdentityHashMap<>();
@@ -215,7 +222,7 @@ public final class AdminPinStore {
             try {
                 SecretKey key = keySource.get();
                 if (matches(pin, prefs.getString(KEY_SALT, ""), prefs.getString(KEY_VERIFIER, ""), key)
-                        || grant.recovery.matches(pin, key)) {
+                        || grant.recovery.matches(normalizeRecoveryCode(pin), key)) {
                     throw new IllegalArgumentException(PIN_REUSE_ERROR);
                 }
                 SecureRandom random = new SecureRandom();
@@ -458,8 +465,9 @@ public final class AdminPinStore {
 
             String recoverySalt = prefs.getString(KEY_RECOVERY_SALT, null);
             String recoveryVerifier = prefs.getString(KEY_RECOVERY_VERIFIER, null);
-            String normalizedRecovery = pin.replace("-", "").replace(" ", "");
-            if (recoverySalt != null && recoveryVerifier != null
+            String normalizedRecovery = normalizeRecoveryCode(pin);
+            // Android's PBKDF2 rejects an empty password, and one is never a recovery code.
+            if (recoverySalt != null && recoveryVerifier != null && !normalizedRecovery.isEmpty()
                     && matches(normalizedRecovery, recoverySalt, recoveryVerifier, hmacKey)) {
                 // A recovery code only opens a grant; the earlier count stays until the PIN is reset.
                 refundAfterMatch(prefs, stored);
@@ -507,7 +515,12 @@ public final class AdminPinStore {
     }
 
     public static boolean isValidPin(String pin) {
-        return pin != null && pin.matches("[0-9]{6,12}");
+        return pin != null && PIN_FORMAT.matcher(pin).matches();
+    }
+
+    /** A recovery code may be typed with or without its separators. */
+    private static String normalizeRecoveryCode(String candidate) {
+        return candidate.replace("-", "").replace(" ", "");
     }
 
     static byte[] createVerifier(String pin, byte[] salt, SecretKey hmacKey) throws Exception {
@@ -661,7 +674,7 @@ public final class AdminPinStore {
                 digits.append(random.nextInt(10));
             }
             code = digits.toString();
-        } while (code.equals(pin) || (previous != null && previous.matches(code, key)));
+        } while ((pin != null && code.equals(normalizeRecoveryCode(pin))) || (previous != null && previous.matches(code, key)));
         return new RecoveryCode(code, Credential.create(code, key, random));
     }
 

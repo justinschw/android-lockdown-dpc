@@ -442,7 +442,7 @@ public class AdminPinAttemptTest {
     @Test
     public void replacingRejectsAnInvalidNewPinWithoutChargingAnAttempt() {
         var before = prefs.getAll();
-        for (String invalid : new String[]{null, "", "12345", "1234567890123", "12345a"}) {
+        for (String invalid : new String[]{null, "", "12345", "a".repeat(129), " 123456", "123456 ", "12345\u00e9"}) {
             var error = assertThrows(IllegalArgumentException.class, () -> AdminPinStore.replaceWithCurrent(
                     context, PIN, invalid, () -> new ProbeKey(AdminPinAttemptTest::unexpectedCompare)));
             assertEquals(AdminPinStore.PIN_FORMAT_ERROR, error.getMessage());
@@ -462,6 +462,25 @@ public class AdminPinAttemptTest {
         failing.restart();
         assertEquals(verifier, store.getString("pin_verifier", null));
         assertEquals(1, store.getInt("pin_failures", -1));
+    }
+
+    @Test
+    public void aLongPasswordIsStoredAndComparedExactly() {
+        String password = "Corr3ct-Horse $battery \"staple\" ".repeat(4).substring(0, 127) + "z";
+        assertEquals(AdminPinStore.MAX_PIN_LENGTH, password.length());
+        assertTrue(AdminPinStore.replaceWithCurrent(context, PIN, password, () -> KEY).replaced());
+        for (String wrong : new String[]{password.toUpperCase(java.util.Locale.ROOT),
+                password.substring(0, 127), password.replace("-", "")}) {
+            assertEquals(AdminPinStore.Status.INVALID, verify(context, wrong, () -> {}).status());
+        }
+        assertEquals(AdminPinStore.Status.SUCCESS, verify(context, password, () -> {}).status());
+    }
+
+    @Test
+    public void separatorsAloneAreAnOrdinaryWrongGuess() throws Exception {
+        LegacyAdminPinTest.seedRecoveryCode(prefs);
+        assertEquals(AdminPinStore.Status.INVALID, verify(context, "--- ---", () -> {}).status());
+        assertEquals(1, prefs.getInt("pin_failures", -1));
     }
 
     @Test

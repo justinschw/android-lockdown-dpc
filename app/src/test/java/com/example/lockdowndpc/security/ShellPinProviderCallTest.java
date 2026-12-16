@@ -243,7 +243,7 @@ public class ShellPinProviderCallTest {
         verify(PIN);
         verify(WRONG_PIN);
         call(METHODS[2], WRONG_PIN, NEW_PIN);
-        call(METHODS[2], PIN, "invalid");
+        call(METHODS[2], PIN, "short");
         assertTrue(AdminSession.isUnlocked());
 
         assertEquals(ShellPinProvider.STATUS_OK, status(call(METHODS[2], PIN, NEW_PIN)));
@@ -377,7 +377,7 @@ public class ShellPinProviderCallTest {
 
     @Test
     public void oversizedArgumentsAreRefusedAndAnOversizedGuessIsCharged() {
-        String[] oversized = {"1234567890123", "1".repeat(100_000)};
+        String[] oversized = {"1".repeat(129), "1".repeat(100_000)};
         for (String pin : oversized) {
             assertEquals(ShellPinProvider.STATUS_INVALID_PIN, status(call(METHODS[0], null, pin)));
         }

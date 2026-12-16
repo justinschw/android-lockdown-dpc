@@ -27,6 +27,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 
 import com.example.lockdowndpc.R;
+import com.example.lockdowndpc.ui.UiLogicKt;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -143,7 +144,7 @@ final class KioskAdminSheet {
         LinearLayout content = column();
         content.addView(body(str(R.string.kiosk_admin_pin_body)));
         EditText pin = new EditText(activity);
-        pin.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        pin.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         pin.setHint(str(R.string.kiosk_admin_pin_title));
         pin.setTextDirection(View.TEXT_DIRECTION_LTR);
         pin.setGravity(Gravity.CENTER);
@@ -169,7 +170,8 @@ final class KioskAdminSheet {
     }
 
     private void submitPin(EditText field, TextView error) {
-        String pin = field.getText().toString();
+        // A paste can bring an unseen line break.
+        String pin = UiLogicKt.sanitizePin(field.getText().toString());
         field.setText("");
         KioskAdminControls.Unlock result = KioskAdminControls.unlock(activity, pin);
         switch (result.gate()) {

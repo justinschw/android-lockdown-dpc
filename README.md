@@ -69,7 +69,7 @@ Kiosk mode is opt-in. Installing an update or rebooting a device never enables k
 
 - **Verified policy state.** Restrictions, package visibility, uninstall blocking, WebView availability, link routing, and supported system controls are read back from Android. The console reports `active` only after the critical policy is confirmed.
 - **A safer application inventory.** Administrators can search user and system applications. Protected Android components cannot be blocked; reviewed system applications can; unknown OEM components require explicit risk acceptance.
-- **Recovery-aware administration.** A 6–12 digit PIN, progressive lockout, one-time recovery code, short administrator sessions, audited maintenance windows, and deliberate break-glass choices protect management operations.
+- **Recovery-aware administration.** A PIN or password of 6 to 128 characters, progressive lockout, one-time recovery code, short administrator sessions, audited maintenance windows, and deliberate break-glass choices protect management operations.
 - **Signed self-updates.** The pilot channel verifies ECDSA metadata, HTTPS redirects, package identity, version, file size, SHA-256 digest, APK signer, and signing lineage before installation.
 - **Lifecycle reconciliation.** Policy is re-checked after reboot, application update, package installation, and Device Admin service reconnection.
 - **Bilingual and bidirectional.** English and Hebrew resources, placeholders, plural rules, and RTL/LTR behavior are checked for parity in CI.
